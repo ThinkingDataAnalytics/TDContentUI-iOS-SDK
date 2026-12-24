@@ -1,0 +1,6 @@
+framework module TDContentUI {
+  umbrella header "TDContentUI.h"
+  export *
+
+  module * { export * }
+}

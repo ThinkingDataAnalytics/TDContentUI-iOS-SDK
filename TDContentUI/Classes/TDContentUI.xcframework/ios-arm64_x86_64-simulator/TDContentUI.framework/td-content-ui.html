@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'nonce-@@TD_NONCE@@'; style-src 'unsafe-inline'; img-src td-content-image: data:; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'; object-src 'none'">
+  <style>
+    html,body { margin: 0; background: transparent; }
+    #stage {
+      display: flex; flex-direction: column; align-items: center;
+      box-sizing: border-box; min-height: 100vh; padding: 16px 0;
+    }
+    #card-frame {
+      position: relative; flex: none; margin: auto 0; width: var(--td-portrait);
+      overflow: hidden; pointer-events: none;
+    }
+    #card-host { position: relative; overflow: hidden; contain: layout paint; pointer-events: auto; }
+    #card-frame[data-fitted] #card-host {
+      position: absolute; top: 0; left: 0; width: 100%;
+      transform: scale(var(--td-scale)); transform-origin: top center;
+    }
+    @media (orientation: landscape) { #card-frame { width: var(--td-landscape); } }
+  </style>
+</head>
+<body><main id="stage"><div id="card-frame"><div id="card-host"></div></div></main>
+<script type="application/json" id="td-content-config">@@TD_CONFIG@@</script>
+<script nonce="@@TD_NONCE@@">@@TD_RENDERER@@</script>
+</body>
+</html>
